@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "name": "DRPY 官方线路",
+  "sites": [
+    {
+      "key": "ikanpp-official",
+      "groupId": "official-ikanpp",
+      "groupName": "爱看",
+      "name": "爱看（官方）",
+      "enabled": true,
+      "priority": 100,
+      "scriptFile": "ikanpp.js",
+      "type": 3,
+      "api": "assets://panda/drpy.js",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "ext": {
+        "script": ""
+      }
+    }
+  ]
+}
