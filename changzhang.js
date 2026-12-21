@@ -65,12 +65,12 @@ var rule = {
     }
     // 站点会把无后缀地址写到 mysvg，再分别给 art.url 和 art.type 赋值。
     html = html.replace(/\\\\\\//g, '/');
-    var file = html.match(/\\b(?:const|var|let)\\s+mysvg\\s*=\\s*['\"](https?:\\/\\/[^'\"\\s<>]+)['\"]/i);
-    var kind = html.match(/\\bart\\.type\\s*=\\s*['\"](mp4|hls|m3u8)['\"]/i);
+    var file = html.match(/\\b(?:const|var|let)\\s+mysvg\\s*=\\s*['\'](https?:\\/\\/[^'\'\\s<>]+)['\']/i);
+    var kind = html.match(/\\bart\\.type\\s*=\\s*['\'](mp4|hls|m3u8)['\']/i);
     if (file && kind && /\\bart\\.url\\s*=\\s*mysvg\\b/.test(html)) {
       return czDirect(file[1], referer, kind[1].toLowerCase() === 'mp4' ? 'mp4' : 'hls');
     }
-    var media = html.match(/https?:\\/\\/[^\"'\\s<>?#]+\\.(?:m3u8|mp4)(?:\\?[^\"'\\s<>]*)?(?=[\"'\\s<>]|$)/i);
+    var media = html.match(/https?:\\/\\/[^\''\\s<>?#]+\\.(?:m3u8|mp4)(?:\\?[^\''\\s<>]*)?(?=[\''\\s<>]|$)/i);
     if (media) return czDirect(media[0], referer);
     // 其余动态页面交给支持网页解析的客户端。
     return { parse: 1, url: input, header: { Referer: ctx.host + '/' } };
@@ -81,7 +81,7 @@ async function czList(input, ctx) {
   var html = await ctx.request(addCacheBuster(input), { headers: { Referer: ctx.host + '/' } });
   var seen = new Set(), list = [];
   pdfa(html, 'li').forEach(function(card) {
-    var path = pdfh(card, 'a[href*=\"/movie/\"]&&href').match(/\\/movie\\/\\d+\\.html/);
+    var path = pdfh(card, 'a[href*=\'/movie/\']&&href').match(/\\/movie\\/\\d+\\.html/);
     if (!path || seen.has(path[0])) return;
     var name = (pdfh(card, '.dytit a&&Text') || pdfh(card, 'img&&alt')).trim();
     if (!name) return;
@@ -99,10 +99,9 @@ async function czList(input, ctx) {
 }
 
 function addCacheBuster(url) {
-    const sep = url.indexOf("?") >= 0 ? "&" : "?";
-    return url + sep + "_cb=" + Date.now() + Math.floor(Math.random() * 900 + 100);
+    const sep = url.indexOf('?') >= 0 ? '&' : '?';
+    return url + sep + '_cb=' + Date.now() + Math.floor(Math.random() * 900 + 100);
 }
-
 
 function czMedia(url) { return /^https?:\\/\\/[^?#\\s]+\\.(?:m3u8|mp4)(?:[?#]|$)/i.test(url); }
 
