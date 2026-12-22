@@ -16,7 +16,8 @@ var rule = {
   搜索: czList,
 
   二级: async function(input, ctx) {
-    var html = await ctx.request(addCacheBuster(input), { headers: { Referer: ctx.host + '/' } });
+  	var url = addCacheBuster(input);
+    var html = await ctx.request(url, { headers: { Referer: ctx.host + '/' } });
     var name = pdfh(html, '.moviedteail_tt h1&&Text').trim();
     if (!name) name = (pdfh(html, 'title&&Text').match(/《([^》]+)》/) || [])[1];
     var info = {};
@@ -46,7 +47,8 @@ var rule = {
 
   lazy: async function(input, ctx) {
     if (czMedia(input)) return czDirect(input, ctx.host + '/');
-    var html = await ctx.request(addCacheBuster(input), { headers: { Referer: ctx.host + '/' } });
+    var url = addCacheBuster(input);
+    var html = await ctx.request(url, { headers: { Referer: ctx.host + '/' } });
     var src = pdfh(html, '.videoplay iframe&&src') || pdfh(html, 'iframe.viframe&&src') || pdfh(html, 'iframe&&src');
     var referer = input;
     if (src) {
@@ -78,7 +80,8 @@ var rule = {
 };
 
 async function czList(input, ctx) {
-  var html = await ctx.request(addCacheBuster(input), { headers: { Referer: ctx.host + '/' } });
+  var url = addCacheBuster(input);
+  var html = await ctx.request(url, { headers: { Referer: ctx.host + '/' } });
   var seen = new Set(), list = [];
   pdfa(html, 'li').forEach(function(card) {
     var path = pdfh(card, 'a[href*=\'/movie/\']&&href').match(/\\/movie\\/\\d+\\.html/);
