@@ -102,7 +102,7 @@ async function czList(input, ctx) {
 }
 
 function addCacheBuster(url) {
-    const sep = url.indexOf('?') >= 0 ? '&' : '?';
+    var sep = url.indexOf('?') >= 0 ? '&' : '?';
     return url + sep + '_cb=' + Date.now() + Math.floor(Math.random() * 900 + 100);
 }
 
